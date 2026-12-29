@@ -1,1 +1,0 @@
-# tech-club-site

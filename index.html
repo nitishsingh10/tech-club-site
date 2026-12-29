@@ -3,714 +3,772 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TECH.CLUB — PW Institute of Innovation</title>
-  <meta name="description" content="TECH.CLUB at PW Institute of Innovation — explore Web Development, AI & ML, Data Science, Cyber Security, and Cloud Computing. Seek project help and share your ideas." />
+  <title>PW IOI Tech Club — Where Code Reveals the Unseen</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect width='24' height='24' rx='5' fill='%2306070B'/%3E%3Cpath d='M3 6.5h18M6.5 6.5v12M17.5 6.5v12M3 10.5h18' stroke='%23E11D48' stroke-width='2'/%3E%3Ccircle cx='12' cy='14.5' r='1.8' fill='%23FDE68A'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="The official student-run Tech Club of PW Institute of Innovation. Late-night build sprints, AI/ML, systems engineering, interactive design, open source, and robotics."
+  />
+
+  <!-- Fonts: Space Grotesk (architectural display) + Inter (clean editorial body) + JetBrains Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Custom Magnetic Cursor -->
-  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <!-- Custom Interactive Ring Cursor (desktop fine pointers) -->
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-ring__label" id="cursorLabel"></span>
+  </div>
   <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
-  <!-- Ambient Atmospheric Particle Canvas -->
-  <canvas id="particleCanvas" class="particle-canvas" aria-hidden="true"></canvas>
+  <!-- Ambient Floating Crimson Petals & Golden Embers Canvas -->
+  <canvas id="embersCanvas" aria-hidden="true"></canvas>
 
   <!-- Subtle Film Grain Overlay -->
-  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
 
-  <!-- Fixed Top Navigation -->
-  <header class="site-nav" id="siteNav">
-    <a href="#hero" class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M4 7H24L20 12H8L4 7Z" fill="currentColor" />
-          <path d="M9 14H19L14 23L9 14Z" fill="#e63946" />
-        </svg>
-      </span>
-      <span class="brand-text">
-        <strong>TECH.CLUB</strong>
-        <small>PW INSTITUTE OF INNOVATION</small>
-      </span>
-    </a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="#manifesto" data-nav="manifesto">ABOUT</a>
-      <a href="#labs" data-nav="labs">LABS</a>
-      <a href="#tracks" data-nav="tracks">DOMAINS</a>
-      <a href="#hub" data-nav="hub">HUB</a>
-      <a href="#afterglow" data-nav="afterglow">JOIN</a>
-      <button class="nav-audio" id="audioToggle" type="button" aria-label="Toggle ambient synth sound" title="Ambient synth">
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-        <span class="eq-bar"></span>
-      </button>
-    </nav>
-  </header>
-
-  <main>
-    <!-- ============================================================
-         SECTION 00: PINNED 3D PARALLAX HERO ("KODE")
-    ============================================================ -->
-    <section id="hero" class="hero-section">
-      <div class="hero-stage" id="heroStage">
-        <!-- Far Background: Citadel + Crimson Digital Moon -->
-        <div class="parallax-layer layer-bg" data-depth="0.12">
-          <img src="assets/hero_bg.jpg" alt="" class="hero-bg-img" />
-          <div class="bg-vignette"></div>
-          <!-- Animated Orbital Halo Rings around Upper-Right Moon -->
-          <div class="orbital-ring ring-1" aria-hidden="true"></div>
-          <div class="orbital-ring ring-2" aria-hidden="true"></div>
-          <div class="moon-pulse" aria-hidden="true"></div>
-        </div>
-
-        <!-- Subtle Scanline / Tech Coordinate Grid -->
-        <div class="parallax-layer layer-grid" data-depth="0.18" aria-hidden="true"></div>
-
-        <!-- Giant Hero Wordmark (Layered BETWEEN background citadel & foreground terrain) -->
-        <div class="parallax-layer layer-wordmark" data-depth="0.32" aria-hidden="true">
-          <div class="wordmark-wrap" id="heroWordmark">
-            <span class="wm-char" style="--i:0">T</span>
-            <span class="wm-char" style="--i:1">E</span>
-            <span class="wm-char" style="--i:2">C</span>
-            <span class="wm-char" style="--i:3">H</span>
-          </div>
-        </div>
-
-        <!-- Foreground Silhouetted Tech-Terrain Ridge (Overlaps lower half of KODE) -->
-        <div class="parallax-layer layer-fg" data-depth="0.52" aria-hidden="true">
-          <svg class="fg-ridge-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="ridgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#1e2a22" stop-opacity="0.96" />
-                <stop offset="35%" stop-color="#0d1310" stop-opacity="0.99" />
-                <stop offset="100%" stop-color="#050608" stop-opacity="1" />
-              </linearGradient>
-              <linearGradient id="ridgeGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#000000" stop-opacity="0" />
-                <stop offset="35%" stop-color="#6b8f5e" stop-opacity="0.28" />
-                <stop offset="65%" stop-color="#e63946" stop-opacity="0.16" />
-                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <!-- Soft Misty Ridge Highlight -->
-            <path d="M-40,320 C160,210 340,145 530,220 C700,285 880,325 1080,260 C1230,210 1350,190 1480,250 L1480,440 L-40,440 Z" fill="url(#ridgeGrad)" />
-            <path d="M-40,320 C160,210 340,145 530,220 C700,285 880,325 1080,260 C1230,210 1350,190 1480,250" fill="none" stroke="url(#ridgeGlow)" stroke-width="2" />
-            <!-- Secondary Deep Foreground Slope -->
-            <path d="M-20,390 C220,305 460,295 720,348 C970,398 1190,260 1460,315 L1460,440 L-20,440 Z" fill="#06070a" />
+  <!-- Minimal Persistent Top Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#hero" class="brand" data-cursor="TOP" aria-label="PW IOI Tech Club Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 6.5h18M6.5 6.5v12M17.5 6.5v12M3 10.5h18" stroke="#E11D48" stroke-width="1.9" stroke-linecap="square" />
+            <circle cx="12" cy="14.5" r="1.6" fill="#FDE68A" />
           </svg>
-          <canvas id="grassCanvas" class="grass-canvas"></canvas>
-          <div class="fg-crimson-mist"></div>
-        </div>
+        </span>
+        <span class="brand__stack">
+          <span class="brand__name">PW IOI</span>
+          <span class="brand__sub mono">TECH CLUB · INNOVATION</span>
+        </span>
+      </a>
 
-        <!-- Editorial Left Copy -->
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="dot-red"></span>
-            <span>PW INSTITUTE OF INNOVATION &mdash; TECH.CLUB</span>
-          </div>
-          <h1 class="hero-headline">
-            WHERE<br />
-            CODE REVEALS<br />
-            THE FUTURE.
-          </h1>
-          <p class="hero-sub">
-            The student tech collective at PW Institute of Innovation&mdash;share bold ideas, get unstuck on projects, and build across every domain.
-          </p>
-          <div class="hero-action-row">
-            <button class="btn-solid-light btn-compact" type="button" data-open-modal="ideaModal">
-              <span>SHARE IDEA</span>
-              <span>&#8599;</span>
-            </button>
-            <button class="btn-ghost-glass btn-compact" type="button" data-open-modal="helpModal">
-              <span class="dot-amber"></span>
-              <span>PROJECT HELP</span>
-            </button>
-          </div>
-        </div>
+      <nav class="nav" aria-label="Primary Navigation">
+        <ul class="nav__links mono">
+          <li><a href="#collective" data-nav="01">COLLECTIVE</a></li>
+          <li><a href="#arena" data-nav="02">ARENA</a></li>
+          <li><a href="#tracks" data-nav="03">TRACKS</a></li>
+          <li><a href="#afterlight" data-nav="04">AFTERLIGHT</a></li>
+        </ul>
 
-        <!-- Vertical Right Tech Monogram -->
-        <div class="hero-vertical-tag" aria-hidden="true">
-          <span>S</span><span>Y</span><span>S</span>
-          <span class="v-sep"></span>
-          <span>0</span><span>1</span>
-        </div>
-
-        <!-- Bottom-Left Chapter Switcher -->
-        <div class="hero-chapters">
-          <span class="scroll-hint">SCROLL TO ENTER</span>
-          <div class="chapter-nums" role="navigation" aria-label="Chapter quick navigation">
-            <a href="#manifesto" class="ch-btn active" data-chapter="01">01</a>
-            <a href="#labs" class="ch-btn" data-chapter="02">02</a>
-            <a href="#tracks" class="ch-btn" data-chapter="03">03</a>
-            <a href="#afterglow" class="ch-btn" data-chapter="04">04</a>
-          </div>
-        </div>
-
-        <!-- Bottom-Right Floating Live Reel Mini-Card -->
-        <button class="hero-preview-card" id="openReelBtn" type="button" aria-label="Open club overview">
-          <img src="assets/showcase_main.jpg" alt="Inside KODE Lab" />
-          <div class="preview-overlay">
-            <span class="play-icon">&#9654;</span>
-            <div class="preview-meta">
-              <small>LIVE LAB</small>
-              <strong>REEL &rsquo;26</strong>
-            </div>
-          </div>
+        <button
+          type="button"
+          class="sound-toggle"
+          id="soundToggle"
+          aria-label="Toggle ambient nocturnal audio"
+          aria-pressed="false"
+          data-cursor="SOUND"
+          title="Toggle ambient atmosphere"
+        >
+          <span class="sound-toggle__bars" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
         </button>
 
-        <!-- Bottom Fade Transition -->
-        <div class="hero-bottom-fade" aria-hidden="true"></div>
+        <button type="button" class="nav__cta mono" data-open-modal="join" data-cursor="JOIN">
+          JOIN
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <div class="mobile-menu__inner mono">
+        <a href="#collective">01 · COLLECTIVE</a>
+        <a href="#arena">02 · ARENA</a>
+        <a href="#tracks">03 · TRACKS</a>
+        <a href="#events">EVENTS</a>
+        <a href="#afterlight">04 · AFTERLIGHT</a>
+        <button type="button" class="btn-outline-pill" data-open-modal="join">
+          JOIN THE CLUB ↗
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================================================================
+         CHAPTER 00 — LAYERED PARALLAX HERO (Exact KAGE Composition)
+         ================================================================ -->
+    <section class="hero" id="hero" data-chapter="00" aria-labelledby="hero-title">
+      <!-- Background Art Layer (slow parallax) -->
+      <div class="hero__bg" id="heroBg" aria-hidden="true">
+        <img
+          src="assets/hero_sanctuary.jpg"
+          alt=""
+          class="hero__img"
+          fetchpriority="high"
+        />
+        <div class="hero__moon-glow"></div>
+      </div>
+
+      <!-- Atmospheric Darkness Vignette -->
+      <div class="hero__vignette" aria-hidden="true"></div>
+
+      <!-- Giant Architectural Wordmark behind foreground hill -->
+      <div class="hero__wordmark-wrap" id="heroWordmarkWrap" aria-hidden="true">
+        <div class="hero__giant-word" id="heroWordmark">
+          <span>P</span>
+          <span>W</span>
+          <span>I</span>
+          <span>O</span>
+          <span>I</span>
+        </div>
+      </div>
+
+      <!-- Foreground Mossy Hill & Swaying Grass Silhouette (rises over letters on scroll) -->
+      <div class="hero__hill" id="heroHill" aria-hidden="true">
+        <svg class="hero__hill-svg" viewBox="0 0 1440 340" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="mossHillGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2B361D" stop-opacity="0.96" />
+              <stop offset="32%" stop-color="#171E11" stop-opacity="0.99" />
+              <stop offset="72%" stop-color="#0A0D0A" stop-opacity="1" />
+              <stop offset="100%" stop-color="#06070B" stop-opacity="1" />
+            </linearGradient>
+            <linearGradient id="mossEdgeGlow" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#4B5D2E" stop-opacity="0.55" />
+              <stop offset="42%" stop-color="#334020" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#121417" stop-opacity="0.2" />
+            </linearGradient>
+          </defs>
+          <!-- Soft distant ridge -->
+          <path
+            d="M0 198 C160 142 300 105 460 128 C620 152 760 220 930 196 C1110 170 1265 130 1440 162 L1440 340 L0 340 Z"
+            fill="#0F140E"
+            fill-opacity="0.72"
+          />
+          <!-- Main mossy hill rising on the left behind PWIOI -->
+          <path
+            d="M-20 225 C120 168 250 104 420 116 C575 128 690 212 860 224 C1040 236 1220 175 1460 196 L1460 340 L-20 340 Z"
+            fill="url(#mossHillGrad)"
+          />
+          <!-- Subtle top moss highlight rim -->
+          <path
+            d="M-20 225 C120 168 250 104 420 116 C575 128 690 212 860 224 C1040 236 1220 175 1460 196"
+            stroke="url(#mossEdgeGlow)"
+            stroke-width="2"
+          />
+          <!-- Dark stone low wall accent at base -->
+          <path
+            d="M0 296 L1440 284 L1440 340 L0 340 Z"
+            fill="#06070B"
+          />
+        </svg>
+        <!-- Procedural swaying grass blades injected cleanly by script.js -->
+        <div class="hero__grass-layer" id="heroGrass"></div>
+      </div>
+
+      <!-- Left Editorial Block -->
+      <div class="hero__content">
+        <div class="eyebrow mono reveal-load" style="--delay: 0.1s">
+          <span class="eyebrow__dot"></span>
+          <span>CHAPTER 00 — PW INSTITUTE OF INNOVATION</span>
+        </div>
+
+        <h1 class="hero__title reveal-load" id="hero-title" style="--delay: 0.22s">
+          <span>WHERE CODE</span>
+          <span>REVEALS THE</span>
+          <span>UNSEEN.</span>
+        </h1>
+
+        <p class="hero__desc reveal-load" style="--delay: 0.36s">
+          Enter PW IOI’s quiet builder collective — where late-night sprints,
+          systems craft, and bold open-source experiments shape the path.
+        </p>
+      </div>
+
+      <!-- Right Vertical Decorative Edge Label & Floating Reel Preview Card -->
+      <aside class="hero__edge reveal-load" style="--delay: 0.45s" aria-label="Tech Club Reel">
+        <div class="hero__vertical-tag mono" aria-hidden="true">PW IOI · TECH</div>
+        <button
+          type="button"
+          class="mini-preview"
+          data-open-modal="reel"
+          data-cursor="PLAY"
+          aria-label="Preview PW IOI Tech Club Highlights"
+        >
+          <img src="assets/bento_arena.jpg" alt="PW IOI Tech Lab Preview" />
+          <span class="mini-preview__overlay">
+            <span class="mini-preview__pulse"></span>
+            <span class="mini-preview__meta mono">LAB REEL · 01:42</span>
+          </span>
+        </button>
+      </aside>
+
+      <!-- Bottom Chapter Switcher Bar (01 02 03 04) -->
+      <div class="hero__footer">
+        <div class="scroll-cue mono">
+          <span>SCROLL TO ENTER</span>
+          <span class="scroll-cue__line"><i></i></span>
+        </div>
+
+        <div class="chapter-switcher" role="navigation" aria-label="Chapters">
+          <a href="#collective" class="chapter-switcher__item is-active" data-chapter-link="01" data-cursor="01">01</a>
+          <a href="#arena" class="chapter-switcher__item" data-chapter-link="02" data-cursor="02">02</a>
+          <a href="#tracks" class="chapter-switcher__item" data-chapter-link="03" data-cursor="03">03</a>
+          <a href="#afterlight" class="chapter-switcher__item" data-chapter-link="04" data-cursor="04">04</a>
+        </div>
       </div>
     </section>
 
-    <!-- ============================================================
-         SECTION 01: MANIFESTO + ANIMATED METRICS
-    ============================================================ -->
-    <section id="manifesto" class="manifesto-section">
-      <div class="manifesto-bg" aria-hidden="true">
-        <img src="assets/hero_bg.jpg" alt="" class="manifesto-bg-img" />
-        <div class="manifesto-scrim"></div>
+    <!-- ================================================================
+         CHAPTER 01 — THE COLLECTIVE (Editorial Split + Courtyard Reveal)
+         ================================================================ -->
+    <section class="section collective" id="collective" data-chapter="01" aria-labelledby="collective-title">
+      <div class="collective__backdrop" aria-hidden="true">
+        <div class="stone-wall"></div>
       </div>
 
-      <div class="container manifesto-inner">
-        <div class="eyebrow reveal">
-          <span class="dot-red"></span>
-          <span>01 &mdash; THE COLLECTIVE</span>
-        </div>
-
-        <div class="manifesto-grid">
-          <div class="manifesto-left reveal">
-            <h2 class="section-headline">
-              CLEAN<br />
-              CODE, OPEN<br />
-              LABS, ONE<br />
-              SHARED<br />
-              MISSION.
+      <div class="container">
+        <div class="collective__grid">
+          <div class="collective__left reveal">
+            <div class="eyebrow mono">
+              <span class="eyebrow__dot"></span>
+              <span>01 — THE COLLECTIVE</span>
+            </div>
+            <h2 class="display-heading" id="collective-title">
+              LATE NIGHTS,<br />
+              REAL BUILDS,<br />
+              ONE CAMPUS<br />
+              COLLECTIVE.
             </h2>
           </div>
 
-          <div class="manifesto-right reveal" style="--delay: 0.12s">
-            <p class="body-lead">
-              TECH.CLUB at PW Institute of Innovation begins where textbook assignments stop: a late-night build studio powered by students who ship real software. From Web Development and AI &amp; ML to Cyber Security and Cloud Computing, every domain collaborates under one roof.
+          <div class="collective__right reveal" style="--delay: 0.14s">
+            <p class="lead-copy">
+              The Tech Club begins where the lecture ends — inside a quiet lab
+              glowing with terminal light and amber lanterns. We don’t build
+              throwaway slide decks or toy demos. Every cohort ships production
+              software, breaks hard problems together, and leaves stronger tools
+              for the next batch.
             </p>
-            <p class="body-muted">
-              Stuck on a bug? Ask the community for project help. Got a spark for the next hackathon? Share your idea across every tech domain and assemble a team before dawn.
+            <p class="body-copy">
+              From first-year builders pushing their first open-source PR to
+              seniors deploying distributed AI systems, the threshold stays open
+              to anyone obsessed with craft.
             </p>
-            <a href="#hub" class="inline-cta">
-              <span>INTRODUCE YOURSELF</span>
-              <span class="arrow">&rarr;</span>
+            <a href="#arena" class="inline-arrow mono" data-cursor="NEXT">
+              <span>CROSS THE THRESHOLD</span>
+              <span class="inline-arrow__glyph">→</span>
             </a>
           </div>
         </div>
 
-        <!-- Animated Metric Counter Row (mirrors KAGE 05 / 92 / 1611 / 00) -->
-        <div class="metrics-bar reveal" style="--delay: 0.2s">
-          <div class="metric-item">
-            <strong class="metric-num" data-target="5" data-pad="2">00</strong>
-            <span class="metric-label">TECH DOMAINS</span>
+        <!-- Metrics Strip matching Frame 00:06 -->
+        <div class="metrics reveal" style="--delay: 0.2s">
+          <div class="metric">
+            <div class="metric__value" data-count="05" data-pad="2">00</div>
+            <div class="metric__label mono">CORE TRACKS</div>
           </div>
-          <div class="metric-item">
-            <strong class="metric-num" data-target="48" data-pad="2">00</strong>
-            <span class="metric-label">LIVE PROJECTS</span>
+          <div class="metric">
+            <div class="metric__value" data-count="24" data-suffix="+">0+</div>
+            <div class="metric__label mono">SHIPPED PROJECTS</div>
           </div>
-          <div class="metric-item">
-            <strong class="metric-num" data-target="2026" data-pad="4">0000</strong>
-            <span class="metric-label">PW IOI COHORT</span>
+          <div class="metric">
+            <div class="metric__value" data-count="450" data-suffix="+">0+</div>
+            <div class="metric__label mono">ACTIVE BUILDERS</div>
           </div>
-          <div class="metric-item">
-            <strong class="metric-num" data-target="24" data-pad="2" data-suffix="/7">00</strong>
-            <span class="metric-label">HELP DESK</span>
+          <div class="metric">
+            <div class="metric__value" data-count="18" data-pad="2">00</div>
+            <div class="metric__label mono">HACKATHONS WON</div>
           </div>
         </div>
       </div>
+
+      <!-- Subtle Atmospheric Torii / Horizon Band -->
+      <div class="horizon-band" aria-hidden="true">
+        <div class="horizon-band__moon"></div>
+        <div class="horizon-band__gate">
+          <span class="gate-bar gate-bar--top"></span>
+          <span class="gate-bar gate-bar--sub"></span>
+          <span class="gate-pillar gate-pillar--left"></span>
+          <span class="gate-pillar gate-pillar--right"></span>
+        </div>
+        <div class="horizon-band__glow"></div>
+      </div>
     </section>
 
-    <!-- ============================================================
-         SECTION 02: INTERACTIVE BENTO SHOWCASE ("STILL LABS")
-    ============================================================ -->
-    <section id="labs" class="labs-section">
-      <div class="container-full">
-        <div class="labs-header reveal">
-          <div class="eyebrow">
-            <span class="dot-red"></span>
-            <span>02 &mdash; LIVE LABS</span>
+    <!-- ================================================================
+         CHAPTER 02 — INTERACTIVE BENTO GALLERY ("THE ARENA" / Frame 00:07-09)
+         ================================================================ -->
+    <section class="section arena" id="arena" data-chapter="02" aria-labelledby="arena-title">
+      <div class="container">
+        <div class="section-bar reveal">
+          <div class="eyebrow mono">
+            <span class="eyebrow__dot"></span>
+            <span id="arena-title">02 — THE ARENA</span>
           </div>
-          <div class="labs-meta-right">
-            <span id="labCounter">01 / 03</span>
-            <span class="sep">&middot;</span>
-            <span id="labLocationLabel">THE MAIN COURT</span>
+          <div class="section-bar__meta mono">
+            <span id="arenaCounter">01 / 03</span>
+            <span class="section-bar__hint">SELECT TO SPOTLIGHT</span>
           </div>
         </div>
 
-        <!-- Asymmetric 2-Column Bento Gallery -->
-        <div class="bento-showcase reveal" style="--delay: 0.1s">
-          <!-- Main Large Spotlight Card -->
-          <article class="bento-card bento-main" data-lab="0" tabindex="0">
-            <img src="assets/showcase_main.jpg" alt="AI and WebGL Architecture Lab" id="spotlightImg" />
-            <div class="bento-scrim"></div>
-            <div class="bento-badge" id="spotlightBadge">FLAGSHIP LAB</div>
-            <div class="bento-content">
-              <span class="bento-kicker" id="spotlightKicker">AI &amp; SPATIAL WEB</span>
-              <h3 id="spotlightTitle">NEURAL COURT</h3>
-              <p id="spotlightDesc">Autonomous agents, real-time shaders, and spatial UI experiments engineered under one roof.</p>
+        <div class="bento reveal" style="--delay: 0.1s">
+          <!-- Main Featured Spotlight Card (left ~62%) -->
+          <article
+            class="bento-main"
+            id="bentoSpotlight"
+            tabindex="0"
+            role="button"
+            aria-label="Inspect featured showcase"
+            data-cursor="INSPECT"
+          >
+            <img
+              id="spotlightImg"
+              src="assets/bento_arena.jpg"
+              alt="PW IOI Tech Club Build Lab"
+              class="bento-main__img"
+            />
+            <div class="bento-main__scrim"></div>
+
+            <!-- Subtle interactive reticle dot inside featured card -->
+            <div class="bento-main__reticle" aria-hidden="true">
+              <span class="reticle-ring"></span>
+              <span class="reticle-dot"></span>
+            </div>
+
+            <div class="bento-main__content">
+              <span class="bento-tag mono" id="spotlightTag">01 · BUILD LAB</span>
+              <h3 class="bento-main__title" id="spotlightTitle">THE NIGHT COURT</h3>
+              <p class="bento-main__desc" id="spotlightDesc">
+                Where prototypes evolve from midnight sketches into deployed
+                campus platforms, AI tooling, and live systems.
+              </p>
+              <span class="bento-link mono">
+                OPEN CASE STUDY ↗
+              </span>
             </div>
           </article>
 
-          <!-- Right Stacked Sub-Cards -->
-          <div class="bento-stack">
-            <article class="bento-card bento-sub" data-lab="1" tabindex="0">
-              <img src="assets/showcase_hardware.jpg" alt="Robotics and Embedded Hardware Core" />
-              <div class="bento-scrim"></div>
-              <div class="bento-content">
-                <span class="bento-kicker">EMBEDDED</span>
-                <h3>HARDWARE</h3>
+          <!-- Right Stacked Cards (~38%) -->
+          <div class="bento-side">
+            <button
+              type="button"
+              class="bento-card"
+              data-spotlight-index="1"
+              data-cursor="VIEW"
+            >
+              <img src="assets/bento_hackathons.jpg" alt="Midnight Hackathons" />
+              <div class="bento-card__scrim"></div>
+              <div class="bento-card__content">
+                <div class="bento-card__top mono">
+                  <span>02 / 03</span>
+                  <span class="bento-card__arrow">↗</span>
+                </div>
+                <h3 class="bento-card__title">HACKATHONS</h3>
+                <p class="bento-card__sub">48-hour nocturnal sprints & bounties</p>
               </div>
-              <span class="bento-corner-arrow">&#8599;</span>
-            </article>
-
-            <article class="bento-card bento-sub bento-cyber-art" data-lab="2" tabindex="0">
-              <img src="assets/hero_bg.jpg" alt="Cybersecurity and Zero-Trust Reflection Pool" class="cyber-img-top" />
-              <div class="cyber-mirror-layer" aria-hidden="true"></div>
-              <div class="cyber-scan-ring" aria-hidden="true"></div>
-              <div class="bento-scrim"></div>
-              <div class="bento-content">
-                <span class="bento-kicker">DEFENSE</span>
-                <h3>CYBERSEC</h3>
-              </div>
-              <span class="bento-corner-arrow">&#8599;</span>
-            </article>
-          </div>
-        </div>
-
-        <!-- Bottom Strip -->
-        <div class="labs-footer-strip">
-          <button class="strip-nav" id="prevLabBtn" type="button">&larr; APPROACH</button>
-          <div class="strip-dots" id="labDots" aria-hidden="true">
-            <span class="active"></span>
-            <span></span>
-            <span></span>
-          </div>
-          <button class="strip-nav" id="nextLabBtn" type="button">NEXT LAB &rarr;</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 03: FIVE TRACKS (2 + 3 ASYMMETRIC GLASS GRID)
-    ============================================================ -->
-    <section id="tracks" class="tracks-section">
-      <div class="tracks-bg" aria-hidden="true">
-        <img src="assets/afterlight_bg.jpg" alt="" class="tracks-bg-img" />
-        <div class="tracks-scrim"></div>
-      </div>
-
-      <div class="container tracks-inner">
-        <div class="eyebrow reveal">
-          <span class="dot-red"></span>
-          <span>03 &mdash; TECH DOMAINS</span>
-        </div>
-
-        <div class="tracks-header-row reveal">
-          <h2 class="section-headline">
-            FIVE DOMAINS.<br />
-            INFINITE BUILDS.<br />
-            ONE TECH CLUB.
-          </h2>
-          <p class="tracks-intro">
-            Pick your domain at PW Institute of Innovation, share ideas with peers, or request hands-on help on any live college project.
-          </p>
-        </div>
-
-        <!-- Top 2 Wide Cards -->
-        <div class="tracks-grid-top">
-          <article class="track-card reveal" style="--delay: 0.05s" data-domain-filter="Web Development">
-            <div class="track-top">
-              <span class="track-num">01</span>
-              <span class="track-tag">WEB // 01</span>
-            </div>
-            <h3>Web Development</h3>
-            <p>Full-stack apps, modern React/Next.js frontends, scalable REST &amp; GraphQL APIs, and interactive UI craft.</p>
-            <div class="track-foot">
-              <span>FRONTEND &middot; BACKEND</span>
-              <span class="track-action">SHARE / ASK &rarr;</span>
-            </div>
-          </article>
-
-          <article class="track-card reveal" style="--delay: 0.12s" data-domain-filter="AI & ML">
-            <div class="track-top">
-              <span class="track-num">02</span>
-              <span class="track-tag">AI // 02</span>
-            </div>
-            <h3>AI &amp; ML</h3>
-            <p>Machine learning models, LLM agents, computer vision, RAG systems, and deployed intelligent products.</p>
-            <div class="track-foot">
-              <span>MODELS &middot; AGENTS</span>
-              <span class="track-action">SHARE / ASK &rarr;</span>
-            </div>
-          </article>
-        </div>
-
-        <!-- Bottom 3 Cards -->
-        <div class="tracks-grid-bottom">
-          <article class="track-card reveal" style="--delay: 0.16s" data-domain-filter="Data Science">
-            <div class="track-top">
-              <span class="track-num">03</span>
-              <span class="track-tag">DATA // 03</span>
-            </div>
-            <h3>Data Science</h3>
-            <p>Data pipelines, exploratory analysis, predictive modeling, statistical inference, and clean visual storytelling.</p>
-            <div class="track-foot">
-              <span>ANALYTICS &middot; BI</span>
-              <span class="track-action">SHARE / ASK &rarr;</span>
-            </div>
-          </article>
-
-          <article class="track-card reveal" style="--delay: 0.22s" data-domain-filter="Cyber Security">
-            <div class="track-top">
-              <span class="track-num">04</span>
-              <span class="track-tag">SEC // 04</span>
-            </div>
-            <h3>Cyber Security</h3>
-            <p>Hands-on CTF arenas, ethical hacking, web vulnerability testing, threat modeling, and zero-trust defense.</p>
-            <div class="track-foot">
-              <span>OFFENSE &middot; DEFENSE</span>
-              <span class="track-action">SHARE / ASK &rarr;</span>
-            </div>
-          </article>
-
-          <article class="track-card reveal" style="--delay: 0.28s" data-domain-filter="Cloud Computing">
-            <div class="track-top">
-              <span class="track-num">05</span>
-              <span class="track-tag">CLD // 05</span>
-            </div>
-            <h3>Cloud Computing</h3>
-            <p>Docker, Kubernetes, AWS/GCP architectures, serverless deployments, CI/CD automation, and site reliability.</p>
-            <div class="track-foot">
-              <span>DEVOPS &middot; INFRA</span>
-              <span class="track-action">SHARE / ASK &rarr;</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 03B: PW IOI CONNECT HUB (INTEREST + HELP + IDEAS)
-    ============================================================ -->
-    <section id="hub" class="hub-section">
-      <div class="container hub-inner">
-        <div class="hub-header reveal">
-          <div>
-            <div class="eyebrow">
-              <span class="dot-red"></span>
-              <span>PW INSTITUTE OF INNOVATION &mdash; STUDENT HUB</span>
-            </div>
-            <h2 class="section-headline hub-headline">
-              CONNECT, ASK<br />&amp; SHARE IDEAS.
-            </h2>
-          </div>
-
-          <div class="hub-cta-group">
-            <button class="btn-solid-light" type="button" data-open-modal="ideaModal">
-              <span>+ SHARE AN IDEA</span>
-              <span>&#8599;</span>
             </button>
-            <button class="btn-ghost-glass" type="button" data-open-modal="helpModal">
-              <span class="dot-amber"></span>
-              <span>SEEK PROJECT HELP</span>
+
+            <button
+              type="button"
+              class="bento-card"
+              data-spotlight-index="2"
+              data-cursor="VIEW"
+            >
+              <img src="assets/bento_opensource.jpg" alt="Open Source Collective" />
+              <div class="bento-card__scrim"></div>
+              <div class="bento-card__content">
+                <div class="bento-card__top mono">
+                  <span>03 / 03</span>
+                  <span class="bento-card__arrow">↗</span>
+                </div>
+                <h3 class="bento-card__title">OPEN SOURCE</h3>
+                <p class="bento-card__sub">Student-maintained repos & dev tools</p>
+              </div>
             </button>
           </div>
         </div>
 
-        <div class="hub-grid">
-          <!-- Left Card: Introduce Yourself / Save Interest (from user screenshot) -->
-          <div class="interest-card reveal">
-            <div class="interest-brand">
-              <span class="pw-badge" aria-hidden="true">&#8984;</span>
-              <div>
-                <strong>TECH.CLUB</strong>
-                <small>PW INSTITUTE OF INNOVATION</small>
-              </div>
-            </div>
-            <p class="interest-lead">
-              Introduce yourself to the Tech Club and tell us what you want to explore.
-            </p>
-
-            <form id="interestForm" class="interest-form">
-              <label>
-                <span>Your name</span>
-                <input type="text" name="name" placeholder="Full name" required />
-              </label>
-              <label>
-                <span>College email</span>
-                <input type="email" name="email" placeholder="you@example.com" required />
-              </label>
-              <label>
-                <span>Interest</span>
-                <select name="interest" required>
-                  <option value="Web Development">Web Development</option>
-                  <option value="AI & ML">AI &amp; ML</option>
-                  <option value="Data Science">Data Science</option>
-                  <option value="Cyber Security">Cyber Security</option>
-                  <option value="Cloud Computing">Cloud Computing</option>
-                </select>
-              </label>
-              <button type="submit" class="btn-lime full-width">
-                <span>Save interest</span>
-                <span>&#8599;</span>
-              </button>
-            </form>
-
-            <div class="interest-saved-note" id="interestStatus" aria-live="polite">
-              <span class="status-dot"></span>
-              <span id="interestCountText">3 members joined in this browser session</span>
-            </div>
-          </div>
-
-          <!-- Right Column: Live Community Board (Ideas & Help Requests) -->
-          <div class="board-card reveal" style="--delay: 0.1s">
-            <div class="board-top">
-              <div>
-                <span class="board-kicker">LIVE COMMUNITY BOARD</span>
-                <h3 class="board-title">Ideas &amp; Project Help Desk</h3>
-              </div>
-              <span class="board-count" id="boardCount">00 POSTS</span>
-            </div>
-
-            <div class="filter-bar" role="tablist" aria-label="Filter community posts">
-              <button type="button" class="filter-chip active" data-filter="ALL">ALL</button>
-              <button type="button" class="filter-chip" data-filter="IDEA">IDEAS</button>
-              <button type="button" class="filter-chip" data-filter="HELP">HELP NEEDED</button>
-              <button type="button" class="filter-chip" data-filter="Web Development">Web Dev</button>
-              <button type="button" class="filter-chip" data-filter="AI & ML">AI &amp; ML</button>
-              <button type="button" class="filter-chip" data-filter="Data Science">Data Science</button>
-              <button type="button" class="filter-chip" data-filter="Cyber Security">Cyber Security</button>
-              <button type="button" class="filter-chip" data-filter="Cloud Computing">Cloud</button>
-            </div>
-
-            <div class="board-feed" id="boardFeed"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 04: AFTERGLOW / JOIN CTA
-    ============================================================ -->
-    <section id="afterglow" class="afterglow-section">
-      <div class="afterglow-bg" aria-hidden="true">
-        <img src="assets/afterlight_bg.jpg" alt="" class="afterglow-img" />
-        <div class="afterglow-scrim"></div>
-      </div>
-
-      <!-- Vertical Monumental Typography on Right Edge (Matches "AFTERLIGHT") -->
-      <div class="vertical-monument" aria-hidden="true">
-        AFTERGLOW
-      </div>
-
-      <div class="container afterglow-inner">
-        <div class="afterglow-copy reveal">
-          <div class="eyebrow">
-            <span class="dot-red"></span>
-            <span>CHAPTER 04 &mdash; AFTERGLOW</span>
-          </div>
-          <p class="afterglow-text">
-            The lab never closes behind you. Step in whenever you are ready to build&mdash;it is always the same craft, and never the same frontier.
-          </p>
-          <button class="btn-solid-light" id="openApplyBtn" type="button">
-            <span>JOIN THE COLLECTIVE</span>
-            <span>&#8599;</span>
+        <!-- Quick Switcher Pills beneath Bento for effortless keyboard/mobile switching -->
+        <div class="arena-pills mono reveal" style="--delay: 0.16s">
+          <button type="button" class="arena-pill is-active" data-spotlight-index="0">
+            <span>01</span> THE NIGHT COURT
+          </button>
+          <button type="button" class="arena-pill" data-spotlight-index="1">
+            <span>02</span> HACKATHONS
+          </button>
+          <button type="button" class="arena-pill" data-spotlight-index="2">
+            <span>03</span> OPEN SOURCE
           </button>
         </div>
       </div>
+    </section>
 
-      <!-- Bottom Marquee Strip -->
-      <div class="bottom-marquee" aria-hidden="true">
-        <div class="marquee-track">
-          <span>a midnight walk through modern engineering &mdash; three labs, five tracks, zero limits &mdash;&nbsp;</span>
-          <span>a midnight walk through modern engineering &mdash; three labs, five tracks, zero limits &mdash;&nbsp;</span>
-          <span>a midnight walk through modern engineering &mdash; three labs, five tracks, zero limits &mdash;&nbsp;</span>
+    <!-- ================================================================
+         CHAPTER 03 — FIVE TRACKS EDITORIAL GRID (Exact Frame 00:10)
+         ================================================================ -->
+    <section class="section tracks" id="tracks" data-chapter="03" aria-labelledby="tracks-title">
+      <div class="container">
+        <div class="tracks__header reveal">
+          <div class="tracks__headline-col">
+            <div class="eyebrow mono">
+              <span class="eyebrow__dot"></span>
+              <span>03 — THE TRACKS</span>
+            </div>
+            <h2 class="display-heading" id="tracks-title">
+              FIVE TRACKS,<br />
+              NINETY NIGHTS,<br />
+              ONE SHARED CRAFT.
+            </h2>
+          </div>
+
+          <div class="tracks__intro-col">
+            <p class="body-copy">
+              Each track is led by builders who actually ship. Expect weekly
+              architecture critiques, hands-on code labs, and a quiet room full
+              of peers who obsess over every millisecond and pixel.
+            </p>
+          </div>
+        </div>
+
+        <!-- Crisp 1px Hairline Bordered Editorial Grid -->
+        <div class="tracks-grid reveal" style="--delay: 0.12s">
+          <button type="button" class="track-card" data-track-id="ai" data-cursor="EXPLORE">
+            <div class="track-card__top mono">
+              <span class="track-card__num">01</span>
+              <span class="track-card__code">AI · ML</span>
+            </div>
+            <h3 class="track-card__title">AI & Applied ML</h3>
+            <p class="track-card__desc">
+              LLM systems, RAG architectures, computer vision, fine-tuning, and
+              autonomous agent workflows built on real campus datasets.
+            </p>
+            <div class="track-card__footer mono">
+              <span>142 builders</span>
+              <span class="track-card__arrow">→</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-card" data-track-id="systems" data-cursor="EXPLORE">
+            <div class="track-card__top mono">
+              <span class="track-card__num">02</span>
+              <span class="track-card__code">SYS · WEB</span>
+            </div>
+            <h3 class="track-card__title">Full-Stack & Systems</h3>
+            <p class="track-card__desc">
+              Distributed backends, Rust, TypeScript, Next.js, real-time sync
+              engines, and high-throughput API architecture.
+            </p>
+            <div class="track-card__footer mono">
+              <span>118 builders</span>
+              <span class="track-card__arrow">→</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-card" data-track-id="cloud" data-cursor="EXPLORE">
+            <div class="track-card__top mono">
+              <span class="track-card__num">03</span>
+              <span class="track-card__code">SEC · OPS</span>
+            </div>
+            <h3 class="track-card__title">Cyber & Cloud</h3>
+            <p class="track-card__desc">
+              Kubernetes clusters, observability stacks, automated CI/CD,
+              offensive security drills, and Friday night CTFs.
+            </p>
+            <div class="track-card__footer mono">
+              <span>74 builders</span>
+              <span class="track-card__arrow">→</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-card track-card--wide" data-track-id="design" data-cursor="EXPLORE">
+            <div class="track-card__top mono">
+              <span class="track-card__num">04</span>
+              <span class="track-card__code">UI · MOTION</span>
+            </div>
+            <h3 class="track-card__title">Product & UI Craft</h3>
+            <p class="track-card__desc">
+              Interactive WebGL, scroll-driven storytelling, micro-interactions,
+              design systems, and razor-sharp frontend engineering.
+            </p>
+            <div class="track-card__footer mono">
+              <span>66 builders</span>
+              <span class="track-card__arrow">→</span>
+            </div>
+          </button>
+
+          <button type="button" class="track-card track-card--wide" data-track-id="robotics" data-cursor="EXPLORE">
+            <div class="track-card__top mono">
+              <span class="track-card__num">05</span>
+              <span class="track-card__code">IOT · BOT</span>
+            </div>
+            <h3 class="track-card__title">Hardware & Robotics</h3>
+            <p class="track-card__desc">
+              Embedded edge AI, ESP32/STM32 sensor rigs, autonomous rovers,
+              drone flight stacks, and physical computing prototypes.
+            </p>
+            <div class="track-card__footer mono">
+              <span>50 builders</span>
+              <span class="track-card__arrow">→</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Upcoming Events Hairline Strip -->
+        <div class="events-block reveal" id="events" style="--delay: 0.16s">
+          <div class="events-block__head">
+            <span class="eyebrow mono">
+              <span class="eyebrow__dot"></span>
+              <span>UPCOMING SESSIONS</span>
+            </span>
+            <span class="mono events-block__sub">PW IOI CAMPUS · ROOM 304 & ONLINE</span>
+          </div>
+
+          <div class="events-list">
+            <div class="event-row">
+              <span class="event-row__date mono">18 JAN</span>
+              <span class="event-row__name">Midnight Hack 4.0 — Ship in 24 Hours</span>
+              <span class="event-row__track mono">ALL TRACKS</span>
+              <button type="button" class="event-row__btn mono" data-rsvp="Midnight Hack 4.0" data-cursor="RSVP">
+                RSVP ↗
+              </button>
+            </div>
+            <div class="event-row">
+              <span class="event-row__date mono">25 JAN</span>
+              <span class="event-row__name">Shaders, Parallax & Scroll Choreography Lab</span>
+              <span class="event-row__track mono">UI · MOTION</span>
+              <button type="button" class="event-row__btn mono" data-rsvp="Shaders & Scroll Choreography Lab" data-cursor="RSVP">
+                RSVP ↗
+              </button>
+            </div>
+            <div class="event-row">
+              <span class="event-row__date mono">02 FEB</span>
+              <span class="event-row__name">Local LLM Agents & Tool Calling Critique</span>
+              <span class="event-row__track mono">AI · ML</span>
+              <button type="button" class="event-row__btn mono" data-rsvp="Local LLM Agents Critique" data-cursor="RSVP">
+                RSVP ↗
+              </button>
+            </div>
+            <div class="event-row">
+              <span class="event-row__date mono">09 FEB</span>
+              <span class="event-row__name">First-Time Open Source PR Sprint</span>
+              <span class="event-row__track mono">SYS · WEB</span>
+              <button type="button" class="event-row__btn mono" data-rsvp="Open Source PR Sprint" data-cursor="RSVP">
+                RSVP ↗
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- ================================================================
+         CHAPTER 04 — AFTERLIGHT FINALE (Exact Frames 00:11 – 00:13)
+         ================================================================ -->
+    <section class="afterlight" id="afterlight" data-chapter="04" aria-labelledby="afterlight-title">
+      <div class="afterlight__bg" id="afterlightBg" aria-hidden="true">
+        <img
+          src="assets/afterlight_pavilion.jpg"
+          alt=""
+          class="afterlight__img"
+        />
+        <!-- Interactive golden shoji/glass glow overlay panes that ignite sequentially on scroll -->
+        <div class="afterlight__windows" id="afterlightWindows">
+          <span class="glow-pane" style="--w:0"></span>
+          <span class="glow-pane" style="--w:1"></span>
+          <span class="glow-pane" style="--w:2"></span>
+          <span class="glow-pane" style="--w:3"></span>
+          <span class="glow-pane" style="--w:4"></span>
+          <span class="glow-pane" style="--w:5"></span>
+        </div>
+        <div class="afterlight__scrim"></div>
+      </div>
+
+      <!-- Giant Vertical Wordmark on the Right Edge -->
+      <div class="afterlight__vertical" aria-hidden="true">AFTERLIGHT</div>
+
+      <div class="container afterlight__inner">
+        <div class="afterlight__content reveal">
+          <div class="eyebrow mono">
+            <span class="eyebrow__dot"></span>
+            <span id="afterlight-title">CHAPTER 04 — AFTERLIGHT</span>
+          </div>
+
+          <p class="afterlight__copy">
+            The lab gate does not close behind you. Take the walk whenever
+            the noise gets loud — it is always the same path, and never the
+            same light.
+          </p>
+
+          <div class="afterlight__actions">
+            <button
+              type="button"
+              class="btn-outline-pill"
+              data-open-modal="join"
+              data-cursor="JOIN"
+            >
+              <span>JOIN THE CLUB</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <a href="#hero" class="mono afterlight__back" data-cursor="TOP">
+              BACK TO TOP ↑
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Editorial Caption & Footer -->
+      <footer class="site-footer">
+        <div class="container site-footer__inner mono">
+          <div class="site-footer__brand">
+            <span class="crimson-dot" aria-hidden="true"></span>
+            <span>PW INSTITUTE OF INNOVATION · TECH CLUB</span>
+          </div>
+          <div class="site-footer__links">
+            <a href="#collective">Collective</a>
+            <a href="#arena">Arena</a>
+            <a href="#tracks">Tracks</a>
+            <a href="#events">Events</a>
+            <button type="button" class="footer-link-btn" data-open-modal="join">Apply</button>
+          </div>
+          <div class="site-footer__copy">
+            © 2026 PW IOI TECH CLUB
+          </div>
+        </div>
+      </footer>
+    </section>
   </main>
 
-  <!-- Minimal Dark Footer -->
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <span><strong>TECH.CLUB</strong> &nbsp;&middot;&nbsp; PW Institute of Innovation</span>
-      <div class="footer-links">
-        <a href="#hero">Back to top &uarr;</a>
-        <a href="#labs">LABS</a>
-        <a href="#tracks">DOMAINS</a>
-        <a href="#hub">HUB</a>
-        <button type="button" data-open-modal="helpModal" class="footer-link-btn">HELP</button>
-        <button type="button" data-open-modal="ideaModal" class="footer-cta">SHARE IDEA</button>
+  <!-- ================================================================
+       MODAL 1: JOIN THE CLUB / EVENT RSVP
+       ================================================================ -->
+  <div class="modal-backdrop" id="joinModal" hidden role="dialog" aria-modal="true" aria-labelledby="joinModalTitle">
+    <div class="modal-panel" data-modal-content>
+      <button type="button" class="modal-close mono" data-close-modal aria-label="Close modal">
+        ESC ×
+      </button>
+
+      <div id="joinFormState">
+        <div class="eyebrow mono">
+          <span class="eyebrow__dot"></span>
+          <span id="joinModalEyebrow">PW IOI TECH CLUB · COHORT 2026</span>
+        </div>
+        <h3 class="modal-title" id="joinModalTitle">Cross the threshold.</h3>
+        <p class="modal-desc" id="joinModalDesc">
+          Tell us what you love to build. You’ll receive your Discord invite
+          and next lab session pass in your inbox.
+        </p>
+
+        <form id="joinForm" class="modal-form">
+          <label class="field">
+            <span class="field__label mono">FULL NAME</span>
+            <input type="text" name="name" placeholder="Aarav Sharma" required autocomplete="name" />
+          </label>
+
+          <label class="field">
+            <span class="field__label mono">PW IOI EMAIL</span>
+            <input type="email" name="email" placeholder="aarav@pwioi.com" required autocomplete="email" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span class="field__label mono">PRIMARY TRACK</span>
+              <select name="track" id="joinTrackSelect" required>
+                <option value="AI & Applied ML">AI & Applied ML</option>
+                <option value="Full-Stack & Systems">Full-Stack & Systems</option>
+                <option value="Cyber & Cloud">Cyber & Cloud</option>
+                <option value="Product & UI Craft">Product & UI Craft</option>
+                <option value="Hardware & Robotics">Hardware & Robotics</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span class="field__label mono">YEAR / BATCH</span>
+              <select name="batch" required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field__label mono">GITHUB / PORTFOLIO (OPTIONAL)</span>
+            <input type="url" name="portfolio" placeholder="https://github.com/username" />
+          </label>
+
+          <input type="hidden" name="event" id="joinEventInput" value="" />
+
+          <button type="submit" class="btn-solid-crimson mono" data-cursor="SEND">
+            SUBMIT APPLICATION ↗
+          </button>
+        </form>
       </div>
-    </div>
-  </footer>
 
-  <!-- Floating Quick Action Dock (Accessible Anywhere on Page) -->
-  <div class="quick-dock" id="quickDock" aria-label="Quick Tech Club Actions">
-    <button type="button" class="dock-btn dock-help" data-open-modal="helpModal">
-      <span class="dock-icon">?</span>
-      <span>Help</span>
-    </button>
-    <button type="button" class="dock-btn dock-idea" data-open-modal="ideaModal">
-      <span class="dock-icon">+</span>
-      <span>Share Idea</span>
-    </button>
-  </div>
-
-  <!-- Seek Project Help Modal -->
-  <div class="modal-backdrop" id="helpModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
-    <div class="modal-panel">
-      <button class="modal-close" type="button" data-close-modal="helpModal" aria-label="Close help modal">&times;</button>
-      <div class="eyebrow">
-        <span class="dot-amber"></span>
-        <span>PW IOI &mdash; PROJECT HELP DESK</span>
-      </div>
-      <h2 id="helpModalTitle" class="modal-heading">SEEK PROJECT HELP</h2>
-      <p class="modal-sub">Stuck on a bug, architecture choice, or deployment? Post it here so seniors &amp; peers can jump in.</p>
-
-      <form id="helpForm" class="apply-form">
-        <label>
-          <span>YOUR NAME</span>
-          <input type="text" name="author" placeholder="Riya Verma" required />
-        </label>
-        <label>
-          <span>TECH DOMAIN</span>
-          <select name="domain" required>
-            <option value="Web Development">Web Development</option>
-            <option value="AI & ML">AI &amp; ML</option>
-            <option value="Data Science">Data Science</option>
-            <option value="Cyber Security">Cyber Security</option>
-            <option value="Cloud Computing">Cloud Computing</option>
-          </select>
-        </label>
-        <label>
-          <span>PROJECT TITLE / ISSUE SUMMARY</span>
-          <input type="text" name="title" placeholder="e.g. Docker container failing on AWS EC2" required />
-        </label>
-        <label>
-          <span>WHAT DO YOU NEED HELP WITH?</span>
-          <textarea name="details" rows="3" placeholder="Briefly describe the error, tech stack, or blocker..." required></textarea>
-        </label>
-        <label>
-          <span>REPO / LINK (OPTIONAL)</span>
-          <input type="url" name="link" placeholder="https://github.com/..." />
-        </label>
-        <button type="submit" class="btn-solid-light full-width">
-          <span>POST HELP REQUEST</span>
-          <span>&#8599;</span>
+      <div id="joinSuccessState" hidden>
+        <div class="success-badge mono">✓ TRANSMISSION RECEIVED</div>
+        <h3 class="modal-title">Welcome to the Night Lab.</h3>
+        <p class="modal-desc" id="joinSuccessCopy">
+          Your pass is reserved. Check your inbox for the Discord link and
+          upcoming sprint schedule.
+        </p>
+        <button type="button" class="btn-outline-pill" data-close-modal>
+          RETURN TO SITE
         </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Share an Idea Modal -->
-  <div class="modal-backdrop" id="ideaModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ideaModalTitle">
-    <div class="modal-panel">
-      <button class="modal-close" type="button" data-close-modal="ideaModal" aria-label="Close idea modal">&times;</button>
-      <div class="eyebrow">
-        <span class="dot-red"></span>
-        <span>PW IOI &mdash; IDEA EXCHANGE</span>
-      </div>
-      <h2 id="ideaModalTitle" class="modal-heading">SHARE AN IDEA</h2>
-      <p class="modal-sub">Pitch a project, hackathon concept, or open-source tool across any tech domain.</p>
-
-      <form id="ideaForm" class="apply-form">
-        <label>
-          <span>YOUR NAME</span>
-          <input type="text" name="author" placeholder="Kabir Nair" required />
-        </label>
-        <label>
-          <span>TECH DOMAIN</span>
-          <select name="domain" required>
-            <option value="Web Development">Web Development</option>
-            <option value="AI & ML">AI &amp; ML</option>
-            <option value="Data Science">Data Science</option>
-            <option value="Cyber Security">Cyber Security</option>
-            <option value="Cloud Computing">Cloud Computing</option>
-          </select>
-        </label>
-        <label>
-          <span>IDEA TITLE</span>
-          <input type="text" name="title" placeholder="e.g. Campus Doubt-Solver AI Copilot" required />
-        </label>
-        <label>
-          <span>DESCRIBE YOUR IDEA</span>
-          <textarea name="details" rows="3" placeholder="What problem does it solve? Who do you want to build it with?" required></textarea>
-        </label>
-        <button type="submit" class="btn-lime full-width">
-          <span>PUBLISH IDEA</span>
-          <span>&#8599;</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Interactive Join Modal -->
-  <div class="modal-backdrop" id="applyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close modal">&times;</button>
-      <div class="eyebrow">
-        <span class="dot-red"></span>
-        <span>COHORT 2026 &mdash; APPLICATION</span>
-      </div>
-      <h2 id="modalTitle" class="modal-heading">INITIATE ACCESS</h2>
-      <p class="modal-sub">Drop your handle and primary track. Our leads review every build log within 48 hours.</p>
-
-      <form id="applyForm" class="apply-form">
-        <label>
-          <span>FULL NAME</span>
-          <input type="text" name="name" placeholder="Aarav Sharma" required />
-        </label>
-        <label>
-          <span>EMAIL</span>
-          <input type="email" name="email" placeholder="you@domain.dev" required />
-        </label>
-        <label>
-          <span>PRIMARY TRACK</span>
-          <select name="track" required>
-            <option value="Web Development">01 &mdash; Web Development</option>
-            <option value="AI & ML">02 &mdash; AI &amp; ML</option>
-            <option value="Data Science">03 &mdash; Data Science</option>
-            <option value="Cyber Security">04 &mdash; Cyber Security</option>
-            <option value="Cloud Computing">05 &mdash; Cloud Computing</option>
-          </select>
-        </label>
-        <label>
-          <span>GITHUB OR PORTFOLIO</span>
-          <input type="url" name="portfolio" placeholder="https://github.com/username" />
-        </label>
-        <button type="submit" class="btn-solid-light full-width">
-          <span>TRANSMIT APPLICATION</span>
-          <span>&#8599;</span>
-        </button>
-      </form>
-
-      <div class="form-success" id="formSuccess" hidden>
-        <span class="success-dot"></span>
-        <h3>SIGNAL RECEIVED</h3>
-        <p>Welcome to the queue. Check your inbox for your lab briefing invite.</p>
       </div>
     </div>
   </div>
 
-  <!-- Minimal Reel Preview Modal -->
-  <div class="modal-backdrop" id="reelModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Lab overview">
-    <div class="modal-panel modal-wide">
-      <button class="modal-close" id="closeReelBtn" type="button" aria-label="Close reel modal">&times;</button>
-      <div class="reel-stage">
-        <img src="assets/showcase_main.jpg" alt="KODE 2026 Lab Showcase" />
-        <div class="reel-caption">
-          <div class="eyebrow"><span class="dot-red"></span><span>KODE // SHOWREEL 2026</span></div>
-          <h3>Built at night. Deployed to the world.</h3>
-          <p>Weekly shader jams, red-team CTF nights, autonomous rover trials, and demo-day showcases.</p>
+  <!-- ================================================================
+       MODAL 2: DETAIL DRAWER (TRACK / CASE STUDY / REEL)
+       ================================================================ -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-panel modal-panel--wide" data-modal-content>
+      <button type="button" class="modal-close mono" data-close-modal aria-label="Close detail view">
+        ESC ×
+      </button>
+
+      <div class="detail-media" id="detailMediaWrap">
+        <img id="detailImg" src="assets/bento_arena.jpg" alt="" />
+        <div class="detail-media__scrim"></div>
+      </div>
+
+      <div class="detail-body">
+        <div class="eyebrow mono">
+          <span class="eyebrow__dot"></span>
+          <span id="detailEyebrow">CASE STUDY</span>
+        </div>
+        <h3 class="modal-title" id="detailTitle">The Night Court</h3>
+        <p class="modal-desc" id="detailDesc"></p>
+
+        <div class="detail-stats mono" id="detailStats"></div>
+
+        <ul class="detail-list" id="detailList"></ul>
+
+        <div class="detail-actions">
+          <button type="button" class="btn-solid-crimson mono" id="detailApplyBtn">
+            JOIN THIS TRACK ↗
+          </button>
+          <button type="button" class="btn-outline-pill" data-close-modal>
+            CLOSE
+          </button>
         </div>
       </div>
     </div>
